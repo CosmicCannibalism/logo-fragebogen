@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Logo-Fragebogen</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fbfaf8;--ink:#161513;--mute:#75716a;--line:#dcd8d0;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px 140px}
+header{display:flex;justify-content:space-between;padding:22px 0 14px;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.bar{height:1px;background:var(--line);position:relative}
+.bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);transition:width .35s}
+h1{font:400 clamp(34px,7vw,58px)/1.08 var(--serif);letter-spacing:-.015em;margin:64px 0 18px}
+.lead{color:var(--mute);max-width:52ch;font-size:17px}
+.q{margin-top:44px}
+.q>label,.q>.t{display:block;font:400 21px/1.35 var(--serif);margin-bottom:4px}
+.h{color:var(--mute);font-size:13.5px;margin-bottom:10px}
+input[type=text],input[type=password],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);font:16px/1.5 var(--sans);color:var(--ink);padding:10px 0;border-radius:0;resize:vertical}
+textarea{min-height:78px;overflow:hidden}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{outline:0;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.scale{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.scale span:last-child{text-align:right}
+.dots{display:flex;gap:6px}
+.dot{width:30px;height:30px;border:0;display:grid;place-items:center}
+.dot::before{content:"";width:13px;height:13px;border:1px solid var(--mute);border-radius:50%}
+.dot[aria-pressed=true]::before{background:var(--ink);border-color:var(--ink);transform:scale(1.35)}
+@media(max-width:560px){.scale{grid-template-columns:1fr 1fr;gap:6px}.dots{grid-column:1/-1;grid-row:2;justify-content:center;gap:14px}.scale span:last-child{grid-column:2;grid-row:1}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{border:1px solid var(--line);background:var(--card);padding:0;text-align:left;position:relative}
+.tile svg{display:block;width:100%;height:auto}
+.tile b{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border-top:1px solid var(--line);font-weight:400}
+.sw{display:flex;height:76px}.sw i{flex:1}
+.tile[data-s="1"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tile[data-s="1"] b{background:var(--ink);color:var(--bg)}
+.tile[data-s="1"] b::after{content:" · ja"}
+.tile[data-s="2"]>div,.tile[data-s="2"]>svg{opacity:.25}
+.tile[data-s="2"] b{text-decoration:line-through}
+.tile[data-s="2"] b::after{content:" · nie";display:inline-block}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
+nav div{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;gap:12px}
+.btn{border:1px solid var(--ink);padding:12px 24px;font-size:14px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn[disabled]{visibility:hidden}
+.send{margin-top:36px;border-top:1px solid var(--line)}
+.send .q{margin-top:28px}
+.send input[type=file]{font:14px var(--sans);max-width:100%}
+.send .btn[disabled]{visibility:visible;opacity:.4;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.sum{margin-top:40px;border-top:1px solid var(--line)}
+.sum div{padding:12px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.sum small{display:block;color:var(--mute);font-size:12.5px}
+#msg{margin-top:14px;font-size:14px;color:var(--mute)}
+#druck{display:none}
+@page{size:A4;margin:16mm 17mm 18mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav,.wrap{display:none}body{background:#fff;font-size:10.5pt}#druck{display:block}
+ .dk{display:flex;justify-content:space-between;font:7.5pt var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-bottom:3mm;border-bottom:1.2pt solid var(--ink)}
+ #druck h1{font-size:30pt;margin:11mm 0 2mm;overflow-wrap:anywhere}
+ .dsec{margin-top:9mm}
+ .dsec h2{font:400 15pt/1.2 var(--serif);padding-bottom:2mm;border-bottom:.6pt solid var(--ink);break-after:avoid}
+ .dr{display:grid;grid-template-columns:54mm 1fr;gap:6mm;padding:3mm 0;border-bottom:.5pt solid var(--line);break-inside:avoid}
+ .dr.lang{break-inside:auto}
+ .dq{color:var(--mute);font-size:8.5pt;line-height:1.45}
+ .da{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+ .dsc{display:grid;grid-template-columns:1fr auto 1fr;gap:4mm;align-items:center;font-size:9pt;padding:.8mm 0}
+ .dsc span:last-child{text-align:right}
+ .dsc i{display:inline-block;width:2.6mm;height:2.6mm;border:.6pt solid var(--mute);border-radius:50%;margin:0 1mm;vertical-align:middle}
+ .dsc i.on{background:var(--ink);border-color:var(--ink);width:3.4mm;height:3.4mm}
+ .dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;padding-right:.5mm}
+ .dt{border:.6pt solid var(--line);break-inside:avoid}
+ .dt svg{display:block;width:100%;height:auto;background:var(--card)}
+ .dt .sw{height:13mm}
+ .dt b{display:block;font:400 7pt var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:1.6mm 2mm;border-top:.6pt solid var(--line)}
+ .dt.ja{border-color:var(--ink)}.dt.ja b{background:var(--ink);color:#fff}
+ .dt.nie>svg,.dt.nie>.sw{opacity:.28}.dt.nie b{color:var(--mute)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>Logo-Fragebogen</span><span id="count"></span></header>
+<div class="bar"><i id="prog"></i></div>
+<main id="main"></main>
+</div>
+<nav><div><button class="btn" id="back">Zurück</button><button class="btn solid" id="next">Weiter</button></div></nav>
+<div id="druck"></div>
+<script>
+const T=(id,q,h,short)=>({type:short?'line':'text',id,q,h});
+const C=(id,q,h,opts,max)=>({type:'chips',id,q,h,opts,max});
+const S=[
+{t:'Worum es geht',l:'Grundlagen, kurz und genau.',f:[
+ T('name','Welcher Name soll im Logo stehen, genau so geschrieben?','Groß- und Kleinschreibung, Sonderzeichen, Leerzeichen.',1),
+ T('claim','Soll beim Namen ein Zusatz oder Slogan stehen?','z. B. „Keramik aus Leipzig“. Darf leer bleiben.',1),
+ T('person','Wer füllt aus, und wie erreiche ich dich?','',1),
+ T('angebot','Was bietest du an?','Produkte oder Leistungen, in einfachen Worten.'),
+ T('ort','Wo arbeitest oder verkaufst du?','Ort, Region, online, unterwegs.',1),
+ T('zeichen','Gibt es schon ein Logo, eine Skizze oder ein Symbol?','Was ist darauf zu sehen, und was bedeutet es für dich? Darf leer bleiben.'),
+ C('stand','Wie weit ist dein Unternehmen oder Projekt?','',['ganz neu','läuft schon, noch ohne Logo','es gibt ein Logo, das weg soll','es gibt ein Logo, das aufgefrischt werden soll'],1)]},
+{t:'Die Geschichte',l:'Stichworte reichen.',f:[
+ T('warum','Warum hast du mit deinem Unternehmen oder Projekt angefangen?','Was war der Auslöser?'),
+ T('moment','Welcher Teil deiner Arbeit macht dir am meisten Freude?','Gern mit einem Beispiel.'),
+ T('ding','Welches Werkzeug, Material oder welcher Ort ist typisch für deine Arbeit?','z. B. die Töpferscheibe, Eichenholz, der Marktstand.'),
+ T('name_h','Woher kommt der Name deines Unternehmens oder Projekts?'),
+ T('anders','Was machst du anders als andere mit demselben Angebot?')]},
+{t:'Deine Kundschaft',l:'',f:[
+ T('wer','Wer kauft oder bucht bei dir?','Gern eine typische Person beschreiben.'),
+ T('nicht','Welche Kundschaft willst du nicht ansprechen?'),
+ T('gefuehl','Was soll jemand denken, der dein Logo zum ersten Mal sieht?'),
+ T('satz','Was sollen Kunden anderen über dich erzählen?')]},
+{t:'Charakter',l:'Wie soll dein Auftritt wirken? Was dir egal ist, lässt du frei.',f:[
+ {type:'scales',id:'regler',pairs:[['leise','laut'],['roh','poliert'],['verwurzelt','von morgen'],['ernst','verspielt'],['reduziert','üppig'],['handgemacht','technisch'],['nahbar','geheimnisvoll'],['beständig','in Bewegung']]},
+ C('worte','Welche drei Worte sollen zu deinem Auftritt passen?','Höchstens drei.',['warm','klar','eigensinnig','präzise','wild','ruhig','mutig','zart','verlässlich','neugierig','trocken-humorvoll','feierlich','erdig','elektrisch'],3),
+ T('eigen','Ein eigenes Wort, das oben fehlt?','',1)]},
+{t:'Arbeitsort und Material',l:'',f:[
+ T('material','Mit welchen Materialien arbeitest du?','',1),
+ T('raum','Wie sieht der Ort aus, an dem du arbeitest?'),
+ T('gast','Welcher Stil passt auf keinen Fall zu dir?','',1)]},
+{t:'Bildwelt',l:'Einmal tippen: ja. Zweimal: auf keinen Fall. Dreimal: egal. Es geht um die Richtung, das sind keine Entwürfe.',f:[
+ {type:'styles',id:'formen',q:'Formen'},
+ {type:'colors',id:'farben',q:'Farbwelten'},
+ T('farbe_x','Farben, die gesetzt oder verboten sind?','',1)]},
+{t:'Vorbilder und No-Gos',l:'',f:[
+ T('liebe','Drei Dinge, deren Gestaltung du liebst, und warum','Plattencover, Ladenschild, Verpackung, Website. Links oder Beschreibung.'),
+ T('konkurrenz','Wer bietet Ähnliches an wie du?','Namen oder Links.'),
+ T('hass','Was darf im Logo auf keinen Fall vorkommen?','Klischees deiner Branche, Symbole, die du nicht mehr sehen kannst.'),
+ T('material_m','Was schickst du mit?','Fotos vom Ort, von Arbeiten, Skizzen, altes Logo. Die Dateien hängst du auf der letzten Seite an.')]},
+{t:'Im Einsatz',l:'',f:[
+ C('einsatz','Wo wird das Logo erscheinen?','',['Visitenkarte','Briefbogen und Rechnung','E-Mail-Signatur','Website','Social Media','Ladenschild','Fahrzeug','Textil, Stickerei','Stempel','Verpackung, Etikett','Sticker','Plakat, Flyer','Video, Animation']),
+ T('wichtig','Welche Anwendung ist die wichtigste?','',1),
+ T('technik','Gibt es technische Grenzen?','z. B. nur einfarbig, sehr klein, Gravur, vorhandene Schrift oder Farbe.')]}
+];
+
+const F=(g,w,extra='')=>`<text x="120" y="${g}" text-anchor="middle" fill="#161513" ${extra}>${w}</text>`;
+const STYLES=[
+ ['Klassische Serife',n=>F(78,n,'font-family="Didot,Georgia,serif" font-size="28"')],
+ ['Kräftige Grotesk',n=>F(80,n.toUpperCase(),'font-family="Helvetica Neue,Arial" font-weight="800" font-size="27" letter-spacing="-1"')],
+ ['Handschrift',n=>F(80,n,'font-family="Snell Roundhand,Bradley Hand,cursive" font-size="32"')],
+ ['Technisch',n=>F(78,n.toLowerCase()+'_','font-family="Menlo,monospace" font-size="19"')],
+ ['Geometrisches Logo',()=>'<circle cx="104" cy="72" r="34" fill="#161513"/><path d="M122 38h48v68h-48z" fill="none" stroke="#161513" stroke-width="3"/>'],
+ ['Monogramm',n=>F(94,n.slice(0,2).toUpperCase(),'font-family="Didot,Georgia,serif" font-size="68" letter-spacing="-8"')],
+ ['Stempel, Siegel',n=>`<g fill="none" stroke="#161513"><circle cx="120" cy="70" r="52" stroke-width="2.5"/><circle cx="120" cy="70" r="34"/></g><path id="ring" d="M77 70a43 43 0 0 1 86 0" fill="none"/><text font-family="Helvetica,Arial" font-size="9" letter-spacing="2" fill="#161513"><textPath href="#ring" startOffset="50%" text-anchor="middle">${n.slice(0,16).toUpperCase()}</textPath></text>${F(77,'✳︎','font-size="22"')}`],
+ ['Gewachsene Form',()=>'<path d="M82 88C60 52 96 26 124 40s56 2 52 36-34 24-52 36-30-3-42-24z" fill="#161513"/>'],
+ ['Lebendiges System',()=>Array.from({length:11},(_,i)=>`<path d="M60 ${32+i*8}q30 ${-18+i*3.6} 60 0t60 0" fill="none" stroke="#161513" stroke-width="1.4"/>`).join('')]
+];
+const COLORS=[
+ ['Papier und Tusche',['#f1ede4','#cfc8ba','#4a4640','#151412']],
+ ['Erde',['#e8dcc4','#b8794a','#7a4a32','#38402e']],
+ ['Wald',['#dfe3d3','#8a9a72','#40583f','#17261d']],
+ ['Meer, Nebel',['#e6ecee','#9db4bd','#476a7a','#172b36']],
+ ['Signal',['#f5f5f0','#ff4b1f','#ffd400','#111111']],
+ ['Nacht, Neon',['#0d0b14','#5b2be0','#ff3dbd','#3dffd0']],
+ ['Pastell',['#f6d9d5','#f3e6b8','#c9e4d4','#cdd5f0']],
+ ['Edel, tief',['#efe6d8','#a98a52','#5a1f2b','#14171f']]
+];
+
+// Adresse der Web-App (empfang/Code.gs). Leer = Abschicken ausgeblendet, nur Datei speichern.
+const ENDPOINT='';
+const KEY='logo-fragebogen-v1',$=s=>document.querySelector(s);
+let A={},i=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){A=s.A||{};i=s.i||0}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,i}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+const sample=()=>{const n=(A.name||'').trim()||'Name';return esc(n.length<=14?n:n.split(/\s+/)[0].slice(0,14))};
+
+function field(f){
+ if(f.type==='line'||f.type==='text'){
+  const w=el(`<div class="q"><label for="${f.id}">${f.q}</label>${f.h?`<p class="h">${f.h}</p>`:''}${f.type==='line'?`<input type="text" id="${f.id}">`:`<textarea id="${f.id}"></textarea>`}</div>`);
+  const x=w.querySelector('#'+f.id);x.value=A[f.id]||'';
+  const grow=()=>{if(x.tagName==='TEXTAREA'){x.style.height='auto';x.style.height=x.scrollHeight+'px'}};
+  x.oninput=()=>{A[f.id]=x.value;save();grow()};setTimeout(grow);return w}
+ if(f.type==='chips'){
+  const w=el(`<div class="q"><span class="t">${f.q}</span>${f.h?`<p class="h">${f.h}</p>`:''}<div class="chips"></div></div>`);
+  const box=w.querySelector('.chips');
+  const paint=()=>[...box.children].forEach(b=>b.setAttribute('aria-pressed',(A[f.id]||[]).includes(b.textContent)));
+  f.opts.forEach(o=>{const b=el(`<button type="button" class="chip">${o}</button>`);b.onclick=()=>{let v=A[f.id]||[];if(v.includes(o))v=v.filter(x=>x!==o);else{v=[...v,o];if(f.max&&v.length>f.max)v.shift()}A[f.id]=v;save();paint()};box.append(b)});
+  paint();return w}
+ if(f.type==='scales'){
+  const w=el('<div class="q"></div>');A[f.id]=A[f.id]||{};
+  f.pairs.forEach(([a,b])=>{const k=a+' / '+b,r=el(`<div class="scale"><span>${a}</span><div class="dots"></div><span>${b}</span></div>`),box=r.querySelector('.dots');
+   const paint=()=>[...box.children].forEach((d,n)=>d.setAttribute('aria-pressed',A[f.id][k]===n+1));
+   for(let n=1;n<=5;n++){const d=el(`<button type="button" class="dot" aria-label="${k}: ${n} von 5"></button>`);d.onclick=()=>{if(A[f.id][k]===n)delete A[f.id][k];else A[f.id][k]=n;save();paint()};box.append(d)}
+   paint();w.append(r)});return w}
+ const isS=f.type==='styles',list=isS?STYLES:COLORS;
+ const w=el(`<div class="q"><span class="t">${f.q}</span><div class="tiles"></div></div>`);A[f.id]=A[f.id]||{};
+ list.forEach(([label,v])=>{const art=isS?`<svg viewBox="0 0 240 140" aria-hidden="true">${v(sample())}</svg>`:`<div class="sw">${v.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+  const b=el(`<button type="button" class="tile">${art}<b>${label}</b></button>`);
+  const paint=()=>{const s=A[f.id][label]||0;b.dataset.s=s;b.setAttribute('aria-label',label+': '+['egal','ja','nie'][s])};
+  b.onclick=()=>{const s=((A[f.id][label]||0)+1)%3;if(s)A[f.id][label]=s;else delete A[f.id][label];save();paint()};
+  paint();w.querySelector('.tiles').append(b)});
+ return w}
+
+function rows(){
+ const out=[];
+ S.forEach(s=>s.f.forEach(f=>{const v=A[f.id];let t='';
+  if(f.type==='scales')t=f.pairs.map(([a,b])=>{const n=(v||{})[a+' / '+b];return n?`${a} ${[1,2,3,4,5].map(x=>x===n?'●':'○').join('')} ${b}`:''}).filter(Boolean).join('\n');
+  else if(f.type==='styles'||f.type==='colors'){const e=Object.entries(v||{});t=[['Ja',1],['Nie',2]].map(([l,c])=>{const m=e.filter(x=>x[1]===c).map(x=>x[0]);return m.length?l+': '+m.join(', '):''}).filter(Boolean).join('\n')}
+  else t=Array.isArray(v)?v.join(', '):(v||'').trim();
+  if(t)out.push({s:s.t,q:f.q||'Charakter',t})}));
+ return out}
+// Gestaltete Druckfassung für "Als PDF speichern"
+function druck(){
+ const sec=[];
+ S.forEach(s=>{const z=[];s.f.forEach(f=>{const v=A[f.id];let q=f.q||s.t,a='';
+  if(f.type==='scales'){q='Wirkung';a=f.pairs.map(([x,y])=>{const n=(v||{})[x+' / '+y];return n?`<div class="dsc"><span>${x}</span><span>${[1,2,3,4,5].map(k=>`<i class="${k===n?'on':''}"></i>`).join('')}</span><span>${y}</span></div>`:''}).join('')}
+  else if(f.type==='styles'||f.type==='colors'){const isS=f.type==='styles';a=(isS?STYLES:COLORS).filter(([l])=>(v||{})[l]).map(([l,w])=>{const ja=v[l]===1;return `<div class="dt ${ja?'ja':'nie'}">${isS?`<svg viewBox="0 0 240 140">${w(sample())}</svg>`:`<div class="sw">${w.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`}<b>${l} · ${ja?'ja':'nie'}</b></div>`}).join('');if(a)a=`<div class="dg">${a}</div>`}
+  else{const t=Array.isArray(v)?v.join(', '):(v||'').trim();if(t)a=`<div class="da">${esc(t)}</div>`}
+  if(a)z.push(`<div class="dr${a.length>900&&!f.type.startsWith('s')?' lang':''}"><div class="dq">${q}</div><div>${a}</div></div>`)});
+  if(z.length)sec.push(`<section class="dsec"><h2>${s.t}</h2>${z.join('')}</section>`)});
+ $('#druck').innerHTML=`<div class="dk"><span>Logo-Fragebogen</span><span>${new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}</span></div><h1>${esc((A.name||'').trim()||'Ohne Namen')}</h1>${sec.join('')}`}
+addEventListener('beforeprint',druck);
+
+function markdown(){
+ let md=`# Logo-Fragebogen: ${A.name||'ohne Namen'}\n`,last='';
+ rows().forEach(r=>{if(r.s!==last){md+=`\n## ${r.s}\n`;last=r.s}md+=`\n**${r.q}**\n${r.t}\n`});
+ return md+`\n<!--daten:${btoa(unescape(encodeURIComponent(JSON.stringify(A))))}-->\n`}
+function load(text){const m=text.match(/<!--daten:([A-Za-z0-9+\/=]+)-->/);if(!m)throw 0;A=JSON.parse(decodeURIComponent(escape(atob(m[1]))));save()}
+
+function intro(m){
+ m.innerHTML=`<h1>Ein paar Fragen zu deinem Logo.</h1><p class="lead">Rund 20 Minuten. Nichts ist Pflicht, und es gibt keine falschen Antworten.</p>
+  <div class="actions" style="margin-top:40px"><label class="btn" style="cursor:pointer">Antwortdatei laden<input type="file" accept=".md,.txt" hidden id="file"></label><button class="btn" id="reset">Neu beginnen</button></div><p id="msg" role="status"></p>`;
+ $('#file').onchange=async e=>{try{load(await e.target.files[0].text());$('#msg').textContent='Geladen. Weiter geht’s mit „Weiter“.'}catch(x){$('#msg').textContent='Diese Datei enthält keine Antworten aus diesem Fragebogen.'}};
+ $('#reset').onclick=()=>{if(confirm('Alle Eingaben in diesem Browser löschen?')){A={};save();$('#msg').textContent='Geleert.'}}}
+const MAXMB=20;
+// Große JPG-Fotos vor dem Senden verkleinern, alles andere bleibt unverändert.
+async function paket(f){
+ let blob=f;
+ if(f.type==='image/jpeg'&&f.size>1.5e6)try{
+  const img=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2400/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const v=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(v&&v.size<f.size)blob=v}catch(e){}
+ const url=await new Promise((r,x)=>{const l=new FileReader();l.onload=()=>r(l.result);l.onerror=x;l.readAsDataURL(blob)});
+ return{name:f.name,typ:blob.type||f.type,daten:url.slice(url.indexOf(',')+1),bytes:blob.size}}
+const FEHLER={passwort:'Das Passwort stimmt nicht.',zu_gross:'Die Dateien sind zu groß. Bitte weniger anhängen.',leer:'Noch ist nichts ausgefüllt.'};
+async function senden(){
+ const b=$('#send'),msg=t=>$('#smsg').textContent=t,files=[...$('#files').files],pw=$('#pw').value.trim();
+ if(!rows().length)return msg(FEHLER.leer);
+ if(!pw)return msg('Bitte das Passwort eintragen.');
+ if(files.length>15)return msg('Höchstens 15 Dateien.');
+ b.disabled=true;msg('Wird gesendet …');
+ try{
+  const dateien=[];for(const f of files)dateien.push(await paket(f));
+  if(dateien.reduce((a,d)=>a+d.bytes,0)>MAXMB*1048576){b.disabled=false;return msg(`Zusammen höchstens ${MAXMB} MB. Bitte weniger anhängen.`)}
+  // text/plain vermeidet eine Vorabanfrage, die Apps Script nicht beantwortet
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({passwort:pw,name:A.name||'',text:markdown(),dateien})});
+  const j=await res.json();
+  if(j.ok){msg('Angekommen. Du kannst die Seite schließen.');b.textContent='Gesendet';return}
+  msg(FEHLER[j.fehler]||'Das Senden hat nicht geklappt. Bitte speichere die Antwortdatei und schick sie direkt.')
+ }catch(e){msg('Keine Bestätigung erhalten. Bitte speichere die Antwortdatei und schick sie direkt.')}
+ b.disabled=false}
+function outro(m){
+ const r=rows();
+ m.innerHTML=`<h1>${ENDPOINT?'Fast fertig.':'Danke.'}</h1><p class="lead">${!r.length?'Noch ist nichts ausgefüllt.':ENDPOINT?'Häng Fotos und Skizzen an, trag das Passwort ein und schick alles ab.':'Speichere die Antwortdatei und schick sie zurück, zusammen mit Fotos und Skizzen.'}</p>
+ ${ENDPOINT?`<div class="send"><div class="q"><label for="files">Fotos, Skizzen, altes Logo</label><p class="h">Höchstens 15 Dateien, zusammen ${MAXMB} MB. Darf leer bleiben.</p><input type="file" id="files" multiple></div>
+ <div class="q"><label for="pw">Passwort</label><p class="h">Du hast es zusammen mit dem Link bekommen.</p><input type="password" id="pw" autocomplete="off"></div>
+ <p class="h" style="margin-top:28px">Beim Abschicken gehen deine Antworten und Dateien an die Person, die dir den Link geschickt hat, und werden in deren Google-Konto (Drive und Gmail) gespeichert. Die Seite liegt bei GitHub. Auf Wunsch werden deine Daten gelöscht.</p>
+ <div class="actions"><button class="btn solid" id="send">Abschicken</button></div><p id="smsg" role="status" class="h" style="margin-top:14px"></p></div>`:''}
+ <div class="actions"><button class="btn${ENDPOINT?'':' solid'}" id="dl">Antwortdatei speichern</button><button class="btn" id="cp">Als Text kopieren</button><button class="btn" id="pr">Als PDF speichern</button></div><p id="msg" role="status"></p>
+ <div class="sum">${r.map(x=>`<div><small>${x.q}</small>${esc(x.t)}</div>`).join('')}</div>`;
+ if(ENDPOINT)$('#send').onclick=senden;
+ $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([markdown()],{type:'text/markdown'}));a.download='logo-fragebogen_'+((A.name||'antworten').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-'))+'.md';a.click();$('#msg').textContent='Gespeichert, meist im Download-Ordner.'};
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(markdown());$('#msg').textContent='Kopiert.'}catch(e){$('#msg').textContent='Kopieren ging nicht. Bitte die Datei speichern.'}};
+ $('#pr').onclick=()=>{druck();$('#msg').textContent='Im Druckfenster als Ziel „Als PDF speichern“ wählen.';document.title='Logo-Fragebogen '+(A.name||'').trim();print()}}
+
+function render(){
+ const n=S.length+1;i=Math.max(0,Math.min(i,n));const m=$('#main');m.innerHTML='';
+ if(i===0)intro(m);else if(i===n)outro(m);else{const s=S[i-1];m.append(el(`<h1>${s.t}</h1>`));if(s.l)m.append(el(`<p class="lead">${s.l}</p>`));s.f.forEach(f=>m.append(field(f)))}
+ $('#count').textContent=i&&i<n?`${i} von ${S.length}`:'';
+ $('#prog').style.width=i/n*100+'%';
+ $('#back').disabled=!i;$('#next').disabled=i===n;$('#next').textContent=i===0?'Anfangen':i===S.length?'Abschließen':'Weiter';
+ save();scrollTo(0,0)}
+$('#back').onclick=()=>{i--;render()};
+$('#next').onclick=()=>{i++;render()};
+const demo=location.hash.match(/^#seite=(\d+)$/);if(demo)i=+demo[1];
+render();
+</script>
+</body>
+</html>

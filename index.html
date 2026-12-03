@@ -223,13 +223,9 @@ function markdown(){
  let md=`# Logo-Fragebogen: ${A.name||'ohne Namen'}\n`,last='';
  rows().forEach(r=>{if(r.s!==last){md+=`\n## ${r.s}\n`;last=r.s}md+=`\n**${r.q}**\n${r.t}\n`});
  return md+`\n<!--daten:${btoa(unescape(encodeURIComponent(JSON.stringify(A))))}-->\n`}
-function load(text){const m=text.match(/<!--daten:([A-Za-z0-9+\/=]+)-->/);if(!m)throw 0;A=JSON.parse(decodeURIComponent(escape(atob(m[1]))));save()}
 
 function intro(m){
- m.innerHTML=`<h1>Ein paar Fragen zu deinem Logo.</h1><p class="lead">Rund 20 Minuten. Nichts ist Pflicht, und es gibt keine falschen Antworten.</p>
-  <div class="actions" style="margin-top:40px"><label class="btn" style="cursor:pointer">Antwortdatei laden<input type="file" accept=".md,.txt" hidden id="file"></label><button class="btn" id="reset">Neu beginnen</button></div><p id="msg" role="status"></p>`;
- $('#file').onchange=async e=>{try{load(await e.target.files[0].text());$('#msg').textContent='Geladen. Weiter geht’s mit „Weiter“.'}catch(x){$('#msg').textContent='Diese Datei enthält keine Antworten aus diesem Fragebogen.'}};
- $('#reset').onclick=()=>{if(confirm('Alle Eingaben in diesem Browser löschen?')){A={};save();$('#msg').textContent='Geleert.'}}}
+ m.innerHTML=`<h1>Ein paar Fragen zu deinem Logo.</h1><p class="lead">Rund 20 Minuten. Nichts ist Pflicht, und es gibt keine falschen Antworten.</p>`}
 const MAXMB=20;
 // Große JPG-Fotos vor dem Senden verkleinern, alles andere bleibt unverändert.
 async function paket(f){

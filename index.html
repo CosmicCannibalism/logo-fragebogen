@@ -250,21 +250,19 @@ async function senden(){
   const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({passwort:pw,name:A.name||'',text:markdown(),dateien})});
   const j=await res.json();
   if(j.ok){msg('Angekommen. Du kannst die Seite schließen.');b.textContent='Gesendet';return}
-  msg(FEHLER[j.fehler]||'Das Senden hat nicht geklappt. Bitte speichere die Antwortdatei und schick sie direkt.')
- }catch(e){msg('Keine Bestätigung erhalten. Bitte speichere die Antwortdatei und schick sie direkt.')}
+  msg(FEHLER[j.fehler]||'Das Senden hat nicht geklappt. Bitte als PDF speichern und das PDF direkt schicken.')
+ }catch(e){msg('Keine Bestätigung erhalten. Bitte als PDF speichern und das PDF direkt schicken.')}
  b.disabled=false}
 function outro(m){
  const r=rows();
- m.innerHTML=`<h1>${ENDPOINT?'Fast fertig.':'Danke.'}</h1><p class="lead">${!r.length?'Noch ist nichts ausgefüllt.':ENDPOINT?'Häng Fotos und Skizzen an, trag das Passwort ein und schick alles ab.':'Speichere die Antwortdatei und schick sie zurück, zusammen mit Fotos und Skizzen.'}</p>
+ m.innerHTML=`<h1>${ENDPOINT?'Fast fertig.':'Danke.'}</h1><p class="lead">${!r.length?'Noch ist nichts ausgefüllt.':ENDPOINT?'Häng Fotos und Skizzen an, trag das Passwort ein und schick alles ab.':'Speichere das PDF und schick es zurück, zusammen mit Fotos und Skizzen.'}</p>
  ${ENDPOINT?`<div class="send"><div class="q"><label for="files">Fotos, Skizzen, altes Logo</label><p class="h">Höchstens 15 Dateien, zusammen ${MAXMB} MB. Darf leer bleiben.</p><input type="file" id="files" multiple></div>
  <div class="q"><label for="pw">Passwort</label><p class="h">Du hast es zusammen mit dem Link bekommen.</p><input type="password" id="pw" autocomplete="off"></div>
  <p class="h" style="margin-top:28px">Beim Abschicken gehen deine Antworten und Dateien an die Person, die dir den Link geschickt hat, und werden in deren Google-Konto (Drive und Gmail) gespeichert. Die Seite liegt bei GitHub. Auf Wunsch werden deine Daten gelöscht.</p>
  <div class="actions"><button class="btn solid" id="send">Abschicken</button></div><p id="smsg" role="status" class="h" style="margin-top:14px"></p></div>`:''}
- <div class="actions"><button class="btn${ENDPOINT?'':' solid'}" id="dl">Antwortdatei speichern</button><button class="btn" id="cp">Als Text kopieren</button><button class="btn" id="pr">Als PDF speichern</button></div><p id="msg" role="status"></p>
+ <div class="actions"><button class="btn${ENDPOINT?'':' solid'}" id="pr">Als PDF speichern</button></div><p id="msg" role="status"></p>
  <div class="sum">${r.map(x=>`<div><small>${x.q}</small>${esc(x.t)}</div>`).join('')}</div>`;
  if(ENDPOINT)$('#send').onclick=senden;
- $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([markdown()],{type:'text/markdown'}));a.download='logo-fragebogen_'+((A.name||'antworten').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-'))+'.md';a.click();$('#msg').textContent='Gespeichert, meist im Download-Ordner.'};
- $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(markdown());$('#msg').textContent='Kopiert.'}catch(e){$('#msg').textContent='Kopieren ging nicht. Bitte die Datei speichern.'}};
  $('#pr').onclick=()=>{druck();$('#msg').textContent='Im Druckfenster als Ziel „Als PDF speichern“ wählen.';document.title='Logo-Fragebogen '+(A.name||'').trim();print()}}
 
 function render(){

@@ -49,6 +49,7 @@ nav div{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;justify-con
 .btn{border:1px solid var(--ink);padding:12px 24px;font-size:14px}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn[disabled]{visibility:hidden}
+.wipe{margin-top:40px}
 .send{margin-top:36px;border-top:1px solid var(--line)}
 .send .q{margin-top:28px}
 .send input[type=file]{font:14px var(--sans);max-width:100%}
@@ -61,6 +62,7 @@ nav div{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;justify-con
 #druck{display:none}
 @page{size:A4;margin:16mm 17mm 18mm}
 @media print{
+ .wipe{display:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  nav,.wrap{display:none}body{background:#fff;font-size:10.5pt}#druck{display:block}
  .dk{display:flex;justify-content:space-between;font:7.5pt var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-bottom:3mm;border-bottom:1.2pt solid var(--ink)}
@@ -261,7 +263,9 @@ function outro(m){
  <p class="h" style="margin-top:28px">Beim Abschicken gehen deine Antworten und Dateien an die Person, die dir den Link geschickt hat, und werden in deren Google-Konto (Drive und Gmail) gespeichert. Die Seite liegt bei GitHub. Auf Wunsch werden deine Daten gelöscht.</p>
  <div class="actions"><button class="btn solid" id="send">Abschicken</button></div><p id="smsg" role="status" class="h" style="margin-top:14px"></p></div>`:''}
  <div class="actions"><button class="btn${ENDPOINT?'':' solid'}" id="pr">Als PDF speichern</button></div><p id="msg" role="status"></p>
- <div class="sum">${r.map(x=>`<div><small>${x.q}</small>${esc(x.t)}</div>`).join('')}</div>`;
+ <div class="sum">${r.map(x=>`<div><small>${x.q}</small>${esc(x.t)}</div>`).join('')}</div>
+ <div class="wipe"><p class="h">Deine Eingaben bleiben in diesem Browser gespeichert, bis du sie löschst.</p><button class="btn" id="wipe">Meine Eingaben löschen</button></div>`;
+ $('#wipe').onclick=()=>{if(confirm('Alle Eingaben in diesem Browser löschen? Bereits Abgeschicktes bleibt erhalten.')){A={};i=0;render()}};
  if(ENDPOINT)$('#send').onclick=senden;
  $('#pr').onclick=()=>{druck();$('#msg').textContent='Im Druckfenster als Ziel „Als PDF speichern“ wählen.';document.title='Logo-Fragebogen '+(A.name||'').trim();print()}}
 
